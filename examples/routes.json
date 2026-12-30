@@ -1,0 +1,8 @@
+{
+  "Study": {
+    "aliases": ["demo"],
+    "root": "projects/Study",
+    "layout": "standard",
+    "links": {"measurements": "inputs/scores.csv"}
+  }
+}

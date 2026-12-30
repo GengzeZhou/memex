@@ -1,19 +1,34 @@
-# OS
-.DS_Store
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-
-# Temp
-*.tmp
-*.bak
-
-# Editor
-.vscode/
-*.code-workspace
-
-# Claude Code local overrides (not committed)
-CLAUDE.local.md
-.claude/settings.local.json
+# Local-first checkout. Only reviewed framework paths are candidates for Git.
+/*
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/memex/
+/.claude/skills/memex/*
+!/.claude/skills/memex/.claude-plugin/
+/.claude/skills/memex/.claude-plugin/*
+!/.claude/skills/memex/.claude-plugin/plugin.json
+!/.claude/skills/memex/commands/
+/.claude/skills/memex/commands/*
+!/.claude/skills/memex/commands/close.md
+!/.claude/skills/memex/commands/plan.md
+!/.claude/skills/memex/commands/status.md
+!/.claude/skills/memex/commands/work.md
+!/.gitignore
+!/AGENTS.md
+!/CLAUDE.md
+!/LICENSE
+!/README.md
+!/examples/
+/examples/*
+!/examples/demo.py
+!/examples/entry.json
+!/examples/routes.json
+!/scripts/
+/scripts/*
+!/scripts/entry.py
+!/scripts/project.py
+!/tests/
+/tests/*
+!/tests/test_memex.py

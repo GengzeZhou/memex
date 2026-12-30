@@ -1,0 +1,11 @@
+{
+  "task": "coverage-audit",
+  "status": "partial",
+  "goal": "Can the baseline be reported on the full validation split?",
+  "progress": "Found one missing episode in the baseline export.",
+  "run": {"id": "baseline-1", "protocol": "validation v1, seed 7", "scored": 2, "total": 3},
+  "evidence": ["inputs/scores.csv"],
+  "verification": "Compared the scored IDs with the three expected cases.",
+  "limits": "No outcome for case 3. No full-split metric.",
+  "next": "Check the case 3 attempt log before scheduling a retry."
+}

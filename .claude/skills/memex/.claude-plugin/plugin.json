@@ -1,0 +1,6 @@
+{
+  "name": "memex",
+  "description": "Find a project's sources, plan the next check and record evidence locally.",
+  "version": "2.0.0",
+  "author": {"name": "Memex maintainers"}
+}
