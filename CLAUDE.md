@@ -1,9 +1,9 @@
 # Memex
 
-Follow @AGENTS.md for project selection, verification and handoffs.
-Use `python3 scripts/project.py --list` to see local routes.
+Follow @AGENTS.md for the shared workflow. Start with the research project's
+own AGENTS.md and CLAUDE.md when working in its root. Its notes are shared by
+assistants. This checkout only supplies the starter and optional tools.
 
-The optional plugin in `.claude/skills/memex` provides `/memex:work`,
-`/memex:plan`, `/memex:status` and `/memex:close`. A new checkout has
-no personal projects configured. Use `python3 examples/demo.py` to try
-the workflow with synthetic inputs.
+Use `python3 examples/demo.py` for a synthetic walkthrough. The optional
+plugin in `.claude/skills/memex` provides `/memex:work`, `/memex:plan`,
+`/memex:status` and `/memex:close`.

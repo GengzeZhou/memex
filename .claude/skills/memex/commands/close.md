@@ -1,15 +1,17 @@
 ---
 description: Prepare a factual handoff for one substantive task in the owning project
-argument-hint: <project-or-alias> [task-id]
+argument-hint: <path-or-alias> [task-id]
 ---
 Read AGENTS.md. Resolve the owner from "$ARGUMENTS" using /memex:work.
-Use examples/entry.json as the field guide. Supply a short JSON record on stdin
-to `python3 scripts/project.py NAME --entry` using a literal project name.
-Review the rendered Markdown against the actual evidence. Do not pipe it to a file.
-If the owner is unclear, resolve it before drafting. Never invent a result.
+Check the current deliverable against its source, inputs and evidence. Update
+the owner's output index for changed artifacts when authorized.
 
-When the current task authorizes owner edits, append the reviewed entry once
-to that owner's dated daily file, respecting its own template. Check the links
-from there. Otherwise return a draft with the intended location. Update the
-snapshot only for durable changes, decisions only for new rationale, and the
-agent changelog only for tooling. Keep one log in the owning project.
+Use the owner's daily template or supply a small JSON record on stdin to
+`python3 scripts/project.py --root PATH --entry`. A registered name can
+replace --root PATH. Review the result against the evidence and check the
+links from the daily folder. Never invent a result.
+
+When authorized, append the reviewed entry once to the project's dated log.
+Otherwise return the draft with its intended location. Update current state
+for durable changes, decisions for rationale and the agent changelog for tools.
+Keep one set of project notes.

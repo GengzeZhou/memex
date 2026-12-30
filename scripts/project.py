@@ -27,6 +27,22 @@ LAYOUTS = {
     },
 }
 
+RESEARCH_PATHS = {
+    "daily template": ".claude/templates/daily.md",
+    "topic notes": ".claude/memory/projects",
+    "manuscripts": "papers", "software index": "code/README.md",
+    "received inputs": "resources", "output index": "output/README.md",
+}
+DIRECTORIES = {"daily", "manuscripts", "received inputs", "topic notes"}
+
+
+def project_paths(root, layout, route):
+    paths = dict(LAYOUTS[layout])
+    if layout == "collection":
+        paths.update({role: name for role, name in RESEARCH_PATHS.items()
+                      if role not in route.get("links", {})})
+    return {role: local_path(root, name) for role, name in paths.items()}
+
 
 def unique_keys(pairs):
     obj = dict(pairs)
@@ -101,7 +117,7 @@ def snapshot(path):
 def brief(key, route, args):
     root = (BASE / Path(route["root"]).expanduser()).resolve()
     layout = route["layout"]
-    paths = {role: local_path(root, name) for role, name in LAYOUTS[layout].items()}
+    paths = project_paths(root, layout, route)
     if args.entry:
         if not root.is_dir():
             raise ValueError("Owner root unavailable.")
@@ -115,7 +131,7 @@ def brief(key, route, args):
 
     add("owner", root, root.is_dir(), True)
     for role, path in paths.items():
-        exists = path.is_dir() if role == "daily" else path.is_file()
+        exists = path.is_dir() if role in DIRECTORIES else path.is_file()
         add(role, path, exists, role in ("instructions", "brief", "current"))
     latest = latest_daily(paths["daily"])
     if latest:
@@ -147,6 +163,7 @@ def brief(key, route, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("project", nargs="?", help="exact project name or alias")
+    parser.add_argument("--root", type=Path, help="open a research project directly, without a registry")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list", action="store_true", help="list names without visiting projects")
     mode.add_argument("--check", action="store_true", help="exit 1 on missing required references")
@@ -157,10 +174,17 @@ def main():
     args = parser.parse_args()
     if args.list and args.project:
         parser.error("Use --list without a project.")
-    if not args.project and (args.check or args.entry or args.current or args.latest):
+    if not args.project and not args.root and (args.check or args.entry or args.current or args.latest):
         parser.error("Select a project.")
     if args.entry and (args.json or args.current or args.latest):
         parser.error("Use --entry on its own with a project name.")
+    if args.root:
+        if args.project or args.list:
+            parser.error("Use --root instead of a registered name or inventory command.")
+        root = args.root.expanduser().resolve()
+        route = {"root": str(root), "layout": "collection"}
+        ok = brief(root.name, route, args)
+        return 1 if args.check and not ok else 0
     items, index = routes()
     if not args.project:
         list_projects(items, args.json)
