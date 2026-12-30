@@ -1,120 +1,154 @@
-# Memex · a research project template
+# Memex
 
-[中文说明](README.zh-CN.md) · [Browse the project template](templates/research/) · [Daily entry](templates/research/.claude/templates/daily.md)
+**A personal workspace for sharing context across AI sessions and managing parallel projects.**
 
-Open the research project itself in Codex or Claude Code. Its files tell you
-where to edit the paper, how to run the code, which result supports a figure,
-and what to check next. The project works on its own. No conversation import,
-account, registry or sync service is needed.
+Pick up a task in a fresh session, see what changed while you were away, and find the evidence behind the last decision. Codex, Claude Code and a terminal can all use the same local workspace.
 
-## Where things live
+![One workspace connects the sessions working on an evaluator, a paper and a website. Only the paper uses the evaluator's result.](docs/figures/workspace.svg)
 
-```text
-my-study/
-├── AGENTS.md                   How to work here and verify a change
-├── CLAUDE.md                   Short brief and source ownership
-├── papers/<paper>/             Manuscript checkout and submission assets
-├── code/
-│   ├── README.md               Component entry points and test commands
-│   └── <component>/            Project-owned software and tests
-├── resources/                  Received originals and input provenance
-├── output/
-│   ├── README.md               Single index of current deliverables
-│   └── <artifact>/             Result, editable source, evidence and recipe
-└── .claude/                    Small Markdown notes shared by both assistants
-    ├── memory/
-    │   ├── current-state.md    Goal, verified baseline, blockers, next check
-    │   ├── decisions.md        Dated choices and rationale
-    │   ├── glossary.md         Terms and stable references
-    │   └── projects/<topic>.md Deep notes on demand
-    ├── daily/YYYY-MM-DD.md     One entry per substantive task
-    ├── agent/CHANGELOG.md      Workflow and tooling changes
-    └── templates/daily.md      Reusable handoff format
-```
-
-The files above live in **your study folder**. This repository's `scripts/`
-and `tests/` implement Memex itself. Its optional Claude plugin lives in
-`.claude/skills/memex/`. Neither the plugin nor a copy of Memex belongs in
-each project.
-
-## Start a study
-
-From this checkout, with Python 3.9+ and the standard library, run
+Try the [three-project example](examples/workspace.py) from this checkout. It runs separate processes in a temporary directory with Python 3.9+ and the standard library.
 
 ```sh
-python3 scripts/init.py ../my-study --code --resources
-python3 scripts/project.py --root ../my-study --check
+python3 examples/workspace.py
 ```
 
-Choose a new or empty directory. Omit `--code` or `--resources` until needed.
-The initializer makes no Git repository, edits no registry and refuses to
-merge into existing work. It writes a local `.gitignore` to keep the workspace
-private by default. Manage manuscript and software checkouts separately.
-Ignore rules cannot protect already tracked files or forced additions.
+## What changed since my last session?
 
-Open `../my-study` directly. Fill in the [brief](templates/research/CLAUDE.md)
-and [current state](templates/research/.claude/memory/current-state.md).
-The [project instructions](templates/research/AGENTS.md) tell either assistant
-how to continue. For an existing project, keep its established sources,
-memory and indexes. Adopt only missing conventions after checking ownership.
+A paper reports an accuracy of `0.75`. Another session updates the evaluator to export `75%`. The value is equivalent, but the table's units need checking. Meanwhile, work on the website can continue.
 
-## Follow a result from code to paper
+![Parallel session timeline. The paper uses evaluator revision one. Revision two triggers a recheck. Another session checks the percentage and saves the revised table. The website stays partial.](docs/figures/handoff.svg)
 
-Suppose a validation run returns scores for two of three expected cases.
+```text
+Evaluator/metric r2  [verified]  Keep the unit explicit.
+Paper/table r1  [recheck]  Check Evaluator/metric r1 -> r2
+Website/nav r1  [partial]  Add the target section.
+```
 
-1. Preserve the original lists under [resources/](templates/research/resources/README.md).
-   Put the reusable check in `code/audit/check.py`, its tests next to it and the
-   command in [code/README.md](templates/research/code/README.md). When another
-   repository owns the code, record its location, revision and access boundary
-   in the brief. Leave that checkout in place.
-2. Keep the check result in `output/coverage/`. Add a row to the
-   [output index](templates/research/output/README.md) linking the result,
-   input version, source, rebuild command, status and verification date.
-   A one-figure plotting script can stay beside its figure here.
-3. In [papers/](templates/research/papers/README.md), describe the observed
-   coverage as **2/3, partial**. Leave the full-split metric open. Keep an
-   independent paper's scientific state inside its own project.
-4. Append the check and its limits to today's daily file. Update current
-   state if the missing case is now a blocker. A change to the evaluation
-   protocol goes in decisions. A change to an assistant tool goes in the
-   agent changelog. See [the memory guide](templates/research/.claude/README.md).
+A **handoff** is the latest reviewed note for one task. It records what changed, the evidence, what remains uncertain and the next action. Two tasks in one project have separate handoffs. A session can end at any point.
 
-Run the walkthrough in a temporary synthetic project and run the test suite.
+| From the Memex directory | What you get |
+| --- | --- |
+| `python3 scripts/memex.py status` | All registered projects, each task's state and next action |
+| `python3 scripts/memex.py resume Paper` | Shared preferences, the project's current note and its tasks |
+| `python3 scripts/memex.py resume Paper table` | The selected task, its evidence paths and a summary of each direct input |
+| `python3 scripts/memex.py close Paper < task.json` | A preview to check before saving |
+
+## Set up your workspace
+
+Keep your existing repositories where they are. Create `projects/routes.json` in this checkout and give each project a stable name. Relative paths start from the Memex directory. Replace these examples with your own locations.
+
+```json
+{
+  "Evaluator": {"root": "../evaluator", "layout": "standard", "aliases": ["eval"]},
+  "Paper":     {"root": "../paper",     "layout": "collection"},
+  "Website":   {"root": "../website",   "layout": "standard"}
+}
+```
+
+Use `standard` for an ordinary project and `collection` for the [research template](templates/research/). A project can start with just a directory. Add a short current note when useful. Keep preferences that apply to **every** session in the optional `workspace/context.md`, for example “Show sample counts with every metric.”
+
+```text
+memex/                             One checkout for all your projects
+├── projects/routes.json           Private names, paths and aliases
+├── workspace/
+│   ├── context.md                 Preferences and priorities you choose to share
+│   └── handoffs.sqlite3           Latest handoff per task, created on first save
+├── scripts/                       Workspace and project commands
+└── templates/research/            Optional starter for a research project
+
+website/                           A separate standard project
+├── README.md                      Entry points and checks
+├── src/                           Project code in its usual place
+└── memory/
+    ├── current.md                 Current goal, constraints and next check
+    ├── decisions.md               Reasons for durable choices
+    └── daily/YYYY-MM-DD.md        Project history when needed
+```
+
+## Hand a task to the next session
+
+1. **Resume.** Run `python3 scripts/memex.py resume Paper`. Open the listed project, follow its instructions and check the actual source. Use a stable task ID such as `table`.
+2. **Work and verify.** Keep the editable result and supporting files in the project. Check the units, inputs and coverage. Record what is still unknown.
+3. **Close.** Prepare a short JSON object on stdin. In this example the paper already has `output/table.txt` and the evaluator has a verified `metric` handoff at revision 1.
+
+```json
+{
+  "task": "table",
+  "status": "verified",
+  "goal": "Match the table to the evaluator export.",
+  "progress": "Recorded accuracy as 0.75.",
+  "evidence": ["output/table.txt"],
+  "verification": "Compared the cell and unit against the export.",
+  "limits": "Only the accuracy row was checked.",
+  "next": "Review the caption.",
+  "uses": {"Evaluator/metric": 1}
+}
+```
+
+Save the example as a private `task.json` for the following commands. Omit `uses` for independent work. The first save creates revision 1.
+
+```sh
+python3 scripts/memex.py close Paper < task.json
+python3 scripts/memex.py close Paper --save < task.json
+python3 scripts/memex.py resume Paper table
+```
+
+When the evaluator advances to revision 2, the next `status` or `resume` flags dependent work as `recheck`. Inspect the new export, update the table and revise the handoff, including `"uses": {"Evaluator/metric": 2}`. Save against **the paper task's own starting revision**.
+
+```sh
+python3 scripts/memex.py close Paper --base 1 --save < task.json
+```
+
+If another session already updated the table, Memex refuses the stale save. Resume again and reconcile the two changes. This protects the handoff. Coordinate edits to shared project files separately.
+
+- Use `planned`, `blocked`, `partial` or `verified`. Partial and verified work require existing project-relative evidence files. See [an incomplete run](examples/entry.json).
+- `uses` names a verified input by canonical `Project/task` and revision. Keep these inputs on updates or explicitly pass `"uses": {}` when the task becomes independent. Changes propagate through dependencies. A revision tracks a saved handoff. Memex does **not** watch files, infer dependencies or verify claims automatically.
+- `status` reads the registry and handoffs without visiting project directories. `resume` reads the shared note and the selected project's current note, each limited to 100 lines and 12 KiB. Check sources again before relying on remembered results.
+
+## Project template · research
+
+For a new study, start in a new or empty directory. The [template](templates/research/AGENTS.md) also works on its own. Omit `--code` or `--resources` when an external owner already manages them.
+
+```sh
+python3 scripts/init.py ../paper --code --resources
+python3 scripts/project.py --root ../paper --check
+```
+
+```text
+paper/
+├── AGENTS.md                      How to work here and verify changes
+├── CLAUDE.md                      Brief and source ownership
+├── papers/<paper>/                Manuscript checkout and submission assets
+├── code/<component>/              Reusable software and tests
+├── resources/                     Original inputs and provenance
+├── output/
+│   ├── README.md                  Index of current deliverables
+│   └── <artifact>/                Result, editable source, evidence and recipe
+└── .claude/                       Markdown shared by Codex and Claude
+    ├── memory/current-state.md    Snapshot of verified progress and blockers
+    ├── memory/decisions.md        Dated choices and rationale
+    ├── memory/glossary.md         Terms and stable references
+    ├── memory/projects/<topic>.md Optional deep notes
+    ├── daily/YYYY-MM-DD.md        One entry per substantive task
+    └── agent/CHANGELOG.md         Workflow and tooling changes
+```
+
+Put reusable checks in [code/](templates/research/code/README.md). Keep a figure's plotting script beside the figure and link its inputs and rebuild command in the [output index](templates/research/output/README.md). Record the result and its limits in the [project notes](templates/research/.claude/README.md). A compact workspace handoff lets the next session find this evidence.
 
 ```sh
 python3 examples/demo.py
-python3 -B -m unittest discover -s tests -v
+python3 scripts/project.py --root ../paper --current --latest
 ```
 
-## Optional tools
+The walkthrough checks a partial run and recovers its [daily entry](templates/research/.claude/templates/daily.md). Use `project.py NAME --check` for registered projects or `--entry` with [entry JSON](examples/entry.json) to print a daily draft. Review it before appending. Opening or registering an existing project never requires initialization.
 
-Use the following from the Memex checkout. Direct paths bypass the registry.
+## Local operation
 
-```sh
-python3 scripts/project.py --root ../my-study --current --latest
-python3 scripts/project.py --root ../my-study --json
-```
+- Point each session at the same workspace. For a separate private directory, pass `--home DIR` before a `memex.py` command and put `projects/routes.json` and `workspace/` there. Use `--json` before the command for structured output.
+- Agents can follow [AGENTS.md](AGENTS.md). The optional [Claude Code plugin](.claude/skills/memex/) loads with `claude --plugin-dir ./.claude/skills/memex` and provides `/memex:work`, `/memex:plan`, `/memex:status` and `/memex:close`.
+- Keep the registry, task drafts, database and notes private. They are local, unencrypted and ignored by default in this checkout. Check what each assistant may read. A fresh clone has no personal context. Memex imports no conversations and performs no Git sync.
+- Upgrading from an earlier version? Keep existing files and project logs in place. Register projects as needed and start with one active task. Only its latest saved handoff lives in the workspace. The project retains its history.
 
-- `--check` tests required entry files and declared links. Missing required
-  paths return 1. The entry files are AGENTS.md, CLAUDE.md and the current
-  snapshot for a research project. Other layout paths are optional. Invalid
-  input returns 2. Verify findings separately.
-- `--current` reads up to 100 lines and 12 KiB. `--latest` shows only a final
-  structured handoff from the newest dated log. Other formats stay at source.
-- `--entry` accepts [a task object](examples/entry.json) on stdin. Substitute
-  your actual project-relative evidence paths. Review the printed Markdown
-  before appending it. Partial and verified results require files. An
-  incomplete run cannot be marked verified.
-- For aliases, create a private `projects/routes.json` as shown in
-  [the example](examples/routes.json). Use `collection` for this template,
-  e.g. `{"Study": {"root": "../my-study", "layout": "collection"}}`.
-  Existing `standard` projects can keep `README.md` and `memory/current.md`.
-  Use `--list` for aliases, then replace `--root PATH` with a registered name.
-- For the optional plugin, run `claude --plugin-dir ./.claude/skills/memex`.
-  Use `/memex:work`, `/memex:plan`, `/memex:status` and `/memex:close`.
-
-If upgrading from v1, keep the old workspace intact. This checkout contains
-only reusable files and synthetic examples. Keep personal configuration and
-project notes local. Check staged files before sharing.
+Run the synthetic test suite with `python3 -B -m unittest discover -s tests -v`.
 
 [MIT license](LICENSE)

@@ -1,11 +1,12 @@
 ---
-description: Show the selected project's evidence, gaps and next step, or list routes
-argument-hint: [path-or-alias]
+description: Show project progress and changed inputs for one task or across projects
+argument-hint: [name-or-path] [task-id]
 ---
-Read AGENTS.md. With no path or name run `python3 scripts/project.py --list` and show
-only the inventory. For a project in "$ARGUMENTS", run the same local
-briefing as /memex:work with --check --latest. Review the relevant owner note and evidence.
-Give last verified change, scope, source, missing checks or blocker, and next step.
-Distinguish reported progress from what you checked this turn. File presence
-and the date of a daily entry alone establish neither completion nor freshness.
-No session counts, archive scans, network probes or writes.
+Read AGENTS.md. With no arguments run `python3 scripts/memex.py status`.
+Report tasks needing rechecks or blocked on inputs first, then other
+next actions. Do not open the projects for this overview.
+
+For a project in "$ARGUMENTS" follow /memex:work. Verify the relevant
+source within scope. Separate the last recorded progress from what you
+checked now. A daily timestamp or a path check cannot establish completion.
+No conversation imports, remote probes or writes.

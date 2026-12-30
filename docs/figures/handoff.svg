@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img" aria-labelledby="title desc">
+  <title id="title">A changed input across parallel sessions</title>
+  <desc id="desc">The paper uses revision one of the evaluator. A new export changes the units to percent. Memex marks the table for rechecking until another session checks the new export and saves a revised handoff. The website task stays partial.</desc>
+  <defs>
+    <style>
+      text {font:20px "Times New Roman",Times,"Liberation Serif",serif;fill:#212c36}
+      .heading {font-weight:bold;font-size:22px}
+      .task {font-size:18px;fill:#546577;font-style:italic}
+      .small {font-size:18px}
+      .blue {fill:#276c9c}
+      .rust {fill:#ab5227}
+      .teal {fill:#00786f}
+      .axis {stroke:#657582;stroke-width:1.2;fill:none;marker-end:url(#end)}
+      .link {stroke:#2875a7;stroke-width:1.65;fill:none;marker-end:url(#use)}
+      .change {stroke:#b65e30;stroke-dasharray:5 3;stroke-width:1.7;fill:none;marker-end:url(#alert)}
+      .file {fill:white;stroke:#667786;stroke-width:1.1}
+    </style>
+    <marker id="end" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#657582"/>
+    </marker>
+    <marker id="use" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#2875a7"/>
+    </marker>
+    <marker id="alert" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#b65e30"/>
+    </marker>
+    <g id="tick" fill="white" stroke="#00837a" stroke-width="1.7">
+      <circle r="9"/>
+      <path d="m-4 0 3 3 5-6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="pages">
+      <rect class="file" x="6" width="22" height="25" rx="1"/>
+      <rect class="file" x="3" y="3" width="22" height="25" rx="1"/>
+      <rect class="file" y="6" width="22" height="25" rx="1"/>
+      <path stroke="#738b9c" d="M4 12h14M4 17h14M4 22h10"/>
+    </g>
+  </defs>
+  <rect width="1080" height="360" fill="white"/>
+  <path d="M446 12v290M737 12v290" stroke="#c5cfd7" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <g text-anchor="middle">
+    <text class="heading" x="300" y="32">(a) Share a result</text>
+    <text class="heading" x="591" y="32">(b) Change the unit</text>
+    <text class="heading" x="897" y="32">(c) Resume and verify</text>
+  </g>
+  <path d="M15 47h1047M15 310h1047" stroke="#b5c1cb"/>
+  <text x="19" y="93" class="heading">Evaluator</text>
+  <text x="19" y="116" class="task">metric</text>
+  <text x="19" y="187" class="heading">Paper</text>
+  <text x="19" y="210" class="task">table</text>
+  <text x="19" y="266" class="heading">Website</text>
+  <text x="19" y="289" class="task">nav</text>
+  <use href="#pages" x="124" y="81"/>
+  <use href="#pages" x="124" y="175"/>
+  <use href="#pages" x="124" y="254"/>
+  <path class="axis" d="M161 96h895"/>
+  <path class="axis" d="M161 190h895"/>
+  <path class="axis" d="M161 269h895"/>
+  <g text-anchor="middle">
+    <!-- The evaluator publishes a new revision in its second session. -->
+    <rect x="175" y="78" width="152" height="36" rx="5" fill="#daebf6" stroke="#587e99"/>
+    <text x="251" y="103">Export 0.75</text>
+    <use href="#tick" x="327" y="96"/>
+    <text x="327" y="69" class="blue">r1</text>
+    <rect x="478" y="78" width="150" height="36" rx="5" fill="#daebf6" stroke="#587e99"/>
+    <text x="553" y="103">Export 75%</text>
+    <use href="#tick" x="628" y="96"/>
+    <text x="628" y="69" class="blue">r2</text>
+    <!-- Dependencies are explicit. A changed input only affects consumers. -->
+    <path class="link" d="M327 106v41q0 6 6 6h20q6 0 6 6v12"/>
+    <text x="272" y="143" class="small blue" font-style="italic">uses r1</text>
+    <rect x="328" y="172" width="174" height="36" rx="5" fill="#ebe2f2" stroke="#8f75a5"/>
+    <text x="415" y="197">Record 0.75</text>
+    <use href="#tick" x="502" y="190"/>
+    <path class="change" d="M628 107v63"/>
+    <text x="566" y="143" class="small rust" font-style="italic">r1 → r2</text>
+    <rect x="604" y="172" width="118" height="36" rx="5" fill="#fff0e4" stroke="#b65e30" stroke-dasharray="5 3"/>
+    <text x="663" y="197" class="rust" font-style="italic">recheck</text>
+    <path class="link" d="M638 96h161q8 0 8 8v66"/>
+    <text x="855" y="143" class="small blue" font-style="italic">uses r2</text>
+    <rect x="765" y="172" width="225" height="36" rx="5" fill="#ebe2f2" stroke="#8f75a5"/>
+    <text x="877" y="197">Check and write 75%</text>
+    <use href="#tick" x="990" y="190"/>
+    <text x="990" y="156" class="teal small">verified</text>
+    <!-- The unrelated task stays as it was. -->
+    <rect x="212" y="251" width="182" height="36" rx="5" fill="#e5f0da" stroke="#7e956e"/>
+    <text x="303" y="276">Add a link</text>
+    <circle cx="394" cy="269" r="8" stroke="#60834c" stroke-width="1.6" fill="white"/>
+    <path d="M394 261a8 8 0 0 0 0 16Z" fill="#60834c"/>
+    <rect x="774" y="249" width="224" height="39" fill="white"/>
+    <text x="886" y="276" class="task">Still partial, no dependency</text>
+  </g>
+  <use href="#tick" x="31" y="336"/>
+  <text x="49" y="342" class="small">Verified handoff</text>
+  <path class="link" d="M221 336h45"/>
+  <text x="279" y="342" class="small">Input revision</text>
+  <path class="change" d="M439 336h45"/>
+  <text x="497" y="342" class="small">Changed input</text>
+  <text x="844" y="342" class="task">Session time</text>
+  <path class="axis" d="M952 336h105"/>
+</svg>

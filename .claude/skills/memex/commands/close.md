@@ -1,17 +1,16 @@
 ---
-description: Prepare a factual handoff for one substantive task in the owning project
-argument-hint: <path-or-alias> [task-id]
+description: Review a local handoff for the next session
+argument-hint: <name-or-path> [task-id]
 ---
-Read AGENTS.md. Resolve the owner from "$ARGUMENTS" using /memex:work.
-Check the current deliverable against its source, inputs and evidence. Update
-the owner's output index for changed artifacts when authorized.
+Read AGENTS.md. Identify the owner and task in "$ARGUMENTS" as in
+/memex:work. Verify the result against the source. Use the owner's daily
+template and output index where applicable. A standalone project can use
+`python3 scripts/project.py --root PATH --entry` for a Markdown draft.
 
-Use the owner's daily template or supply a small JSON record on stdin to
-`python3 scripts/project.py --root PATH --entry`. A registered name can
-replace --root PATH. Review the result against the evidence and check the
-links from the daily folder. Never invent a result.
-
-When authorized, append the reviewed entry once to the project's dated log.
-Otherwise return the draft with its intended location. Update current state
-for durable changes, decisions for rationale and the agent changelog for tools.
-Keep one set of project notes.
+For a registered task use `python3 scripts/memex.py close NAME` with
+reviewed JSON on stdin. Include the dependencies actually used and the
+starting `--base N` on an update. Check the preview and save only with
+explicit workspace write scope using `--save`. If the task or input has
+changed, resume it and reconcile before retrying. Never replace a newer
+handoff blindly. For read-only work return the draft. Leave full evidence
+and the detailed history in the project.

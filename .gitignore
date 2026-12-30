@@ -34,7 +34,6 @@
 !/tests/test_memex.py
 
 # Generic project starter only. Exclude any real project state.
-!/README.zh-CN.md
 !/scripts/init.py
 !/templates/
 /templates/*
@@ -69,3 +68,14 @@
 /templates/research/resources/*
 !/templates/research/resources/README.md
 !/tests/test_project_template.py
+
+# Workspace tools and published illustrations. Local state remains ignored.
+!/scripts/memex.py
+!/examples/workspace.py
+!/tests/test_workspace.py
+!/docs/
+/docs/*
+!/docs/figures/
+/docs/figures/*
+!/docs/figures/workspace.svg
+!/docs/figures/handoff.svg

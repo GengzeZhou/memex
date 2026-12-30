@@ -1,15 +1,16 @@
 ---
-description: Open a research project directly or use a local alias
-argument-hint: <path-or-alias>
+description: Resume a task from the shared workspace or open a research project
+argument-hint: <name-or-path> [task-id]
 ---
-Read AGENTS.md. Interpret "$ARGUMENTS" as a literal project path or alias.
-For a path run `python3 scripts/project.py --root PATH --check` from the
-framework root. For a registered name use `python3 scripts/project.py NAME --check`.
-Never run arbitrary argument text. With no name or path, use --list.
+Read AGENTS.md. Treat "$ARGUMENTS" as literal values. Never execute the
+argument text. Work from the Memex checkout. For a registered name use
+`python3 scripts/memex.py resume NAME [TASK]`. Remember the starting
+revision and any changed inputs. Locate sources with
+`python3 scripts/project.py NAME --check`. For a standalone study use
+`python3 scripts/project.py --root PATH --check`. Without a project list
+names with `python3 scripts/project.py --list`.
 
-Read the owner's instructions, brief, current state, decisions and relevant
-daily note. Locate manuscript and software entry points, original inputs and
-the output index for the task. Follow external code ownership boundaries.
-Check the source behind the last claim. Report the goal, verified baseline,
-open question and next check. No collection, network access or project writes
-during startup. Follow /memex:close after substantive work.
+Follow the owner's instructions and review only relevant notes. Check
+the actual evidence behind the last claim. State the goal, verified
+baseline, any dependency to recheck and next action. No collection,
+network or writes on startup. Use /memex:close after substantive work.

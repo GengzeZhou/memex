@@ -51,9 +51,9 @@ def unique_keys(pairs):
     return obj
 
 
-def routes():
+def registry(base=BASE):
     """Index exact names without visiting project directories."""
-    path = BASE / "projects/routes.json"
+    path = base / "projects/routes.json"
     if not path.exists():
         return {}, {}
     items = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
@@ -185,7 +185,7 @@ def main():
         route = {"root": str(root), "layout": "collection"}
         ok = brief(root.name, route, args)
         return 1 if args.check and not ok else 0
-    items, index = routes()
+    items, index = registry()
     if not args.project:
         list_projects(items, args.json)
         return 0

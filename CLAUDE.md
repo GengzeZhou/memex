@@ -1,9 +1,12 @@
 # Memex
 
-Follow @AGENTS.md for the shared workflow. Start with the research project's
-own AGENTS.md and CLAUDE.md when working in its root. Its notes are shared by
-assistants. This checkout only supplies the starter and optional tools.
+Follow @AGENTS.md for the shared workflow and privacy boundaries.
+Use `python3 scripts/memex.py status` for a cross-project overview or
+`python3 scripts/memex.py resume NAME [TASK]` to continue one task.
+Check the owning project's instructions and evidence before editing.
+The [research starter](templates/research/AGENTS.md) works independently.
 
-Use `python3 examples/demo.py` for a synthetic walkthrough. The optional
-plugin in `.claude/skills/memex` provides `/memex:work`, `/memex:plan`,
-`/memex:status` and `/memex:close`.
+The optional plugin in `.claude/skills/memex` provides `/memex:work`,
+`/memex:plan`, `/memex:status` and `/memex:close`. See [README](README.md)
+for a walkthrough. No startup or closeout requires history collection,
+remote access or Git.

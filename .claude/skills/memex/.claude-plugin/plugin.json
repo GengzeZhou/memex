@@ -1,6 +1,6 @@
 {
   "name": "memex",
-  "description": "Find a project's sources, plan the next check and record evidence locally.",
-  "version": "2.0.0",
+  "description": "Resume tasks across sessions, check dependencies and share local project handoffs.",
+  "version": "2.1.0",
   "author": {"name": "Memex maintainers"}
 }
